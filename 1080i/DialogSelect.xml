@@ -67,11 +67,11 @@
                 <control type="image">
                     <posx>422</posx>
                     <posy>314</posy>
-                    <width>612</width>
+                    <width>1080</width>
                     <height>483</height>
                     <texture border="5">dialogs/default/inner.png</texture>
                 </control>
-                <control type="image">
+<!--                 <control type="image">
                     <posx>1080</posx>
                     <posy>314</posy>
                     <width>422</width>
@@ -100,7 +100,7 @@
                     <randomize>true</randomize>
                     <imagepath>$INFO[Container(6).ListItem.Icon]</imagepath>
                     <visible>!String.Contains(Container(6).ListItem.FileNameAndPath,spinner)</visible>
-                </control>
+                </control> -->
             </control>
             <!--List-->
             <control type="list" id="3">
@@ -225,7 +225,7 @@
                 <!--Container 6 Big-->
                 <posx>423</posx>
                 <posy>315</posy>
-                <width>610</width>
+                <width>1080</width>
                 <height>480</height>
                 <onleft>8000</onleft>
                 <onright>1661</onright>
@@ -233,11 +233,11 @@
                 <ondown>6</ondown>
                 <pagecontrol>1661</pagecontrol>
                 <scrolltime tween="cubic" easing="out">500</scrolltime>
-                <itemlayout height="120" width="610">
+                <itemlayout height="120" width="1080">
                     <control type="image">
                         <posx>1</posx>
                         <posy>1</posy>
-                        <width>608</width>
+                        <width>1080</width>
                         <height>120</height>
                         <texture border="10">dialogs/default/separator.png</texture>
                     </control>
@@ -249,21 +249,21 @@
                         <aspectratio>scale</aspectratio>
                         <texture background="true" fallback="DefaultAddon.png">$INFO[ListItem.Icon]</texture>
                     </control>
-                    <control type="label">
+                    <control type="textbox">
                         <posx>120</posx>
                         <posy>12</posy>
-                        <width>480</width>
-                        <height>60</height>
+                        <width>920</width>
+                        <height>96</height>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
                         <align>left</align>
-                        <aligny>bottom</aligny>
                         <include>DialogListNF</include>
-                        <scroll>false</scroll>
+                        <font>font13</font>
+                        <autoscroll time="3000" delay="4000" repeat="5000">false</autoscroll>
                     </control>
                     <control type="label">
                         <posx>120</posx>
                         <bottom>9</bottom>
-                        <width>480</width>
+                        <width>920</width>
                         <height>50</height>
                         <label>$INFO[ListItem.Label2,, ]$INFO[ListItem.AddonVersion,$LOCALIZE[24051] ]</label>
                         <align>left</align>
@@ -276,7 +276,7 @@
                     <control type="label">
                         <posx>120</posx>
                         <bottom>9</bottom>
-                        <width>480</width>
+                        <width>920</width>
                         <height>50</height>
                         <label>$INFO[ListItem.AddonSummary,, ]$INFO[ListItem.AddonVersion,$LOCALIZE[24051] ]</label>
                         <align>left</align>
@@ -296,10 +296,10 @@
                         <visible>ListItem.IsSelected</visible>
                     </control>
                 </itemlayout>
-                <focusedlayout height="120" width="610" condition="Control.HasFocus(6)">
+                <focusedlayout height="120" width="1080" condition="Control.HasFocus(6)">
                     <control type="group">                      
                         <control type="image">
-                            <width>610</width>
+                            <width>1080</width>
                             <height>120</height>
                             <texture border="10">diffuse/panel.png</texture>
                             <colordiffuse>$INFO[Skin.String(ButtonFocusColor)]</colordiffuse>
@@ -312,21 +312,21 @@
                             <aspectratio>scale</aspectratio>
                             <texture background="true" fallback="DefaultAddon.png">$INFO[ListItem.Icon]</texture>
                         </control>
-                        <control type="label">
+                        <control type="textbox">
                             <posx>120</posx>
                             <posy>12</posy>
-                            <width>480</width>
-                            <height>60</height>
+                            <width>920</width>
+                            <height>96</height>
                             <label>[B]$INFO[ListItem.Label][/B]</label>
                             <align>left</align>
-                            <aligny>bottom</aligny>
                             <include>DialogListFO</include>
-                            <scroll>true</scroll>
+                            <font>font13</font>
+                            <autoscroll time="3000" delay="4000" repeat="5000">false</autoscroll>
                         </control>
                         <control type="label">
                             <posx>120</posx>
                             <bottom>9</bottom>
-                            <width>480</width>
+                            <width>920</width>
                             <height>50</height>
                             <label>$INFO[ListItem.Label2,, ]$INFO[ListItem.AddonVersion,$LOCALIZE[24051] ]</label>
                             <align>left</align>
@@ -339,7 +339,7 @@
                         <control type="label">
                             <posx>120</posx>
                             <bottom>10</bottom>
-                            <width>480</width>
+                            <width>920</width>
                             <height>50</height>
                             <label>$INFO[ListItem.AddonSummary,, ]$INFO[ListItem.AddonVersion,$LOCALIZE[24051] ]</label>
                             <align>left</align>
@@ -360,7 +360,7 @@
                         </control>
                     </control>
                 </focusedlayout>
-				<focusedlayout height="120" width="610" condition="!Control.HasFocus(6)">
+				<focusedlayout height="120" width="1080" condition="!Control.HasFocus(6)">
                     <control type="group">
                         <control type="image">
 							<animation effect="fade" start="100" end="50" condition="!Control.HasFocus(6)">Conditional</animation>
@@ -377,16 +377,16 @@
                             <aspectratio>scale</aspectratio>
                             <texture background="true" fallback="DefaultAddon.png">$INFO[ListItem.Icon]</texture>
                         </control>
-                        <control type="label">
+                        <control type="textbox">
                             <posx>120</posx>
                             <posy>12</posy>
-                            <width>480</width>
-                            <height>60</height>
+                            <width>920</width>
+                            <height>96</height>
                             <label>[B]$INFO[ListItem.Label][/B]</label>
                             <align>left</align>
-                            <aligny>bottom</aligny>
                             <include>DialogListFO</include>
-                            <scroll>true</scroll>
+                            <font>font13</font>
+                            <autoscroll time="3000" delay="4000" repeat="5000">false</autoscroll>
                         </control>
                         <control type="label">
                             <posx>120</posx>
@@ -429,7 +429,7 @@
 			
 			<control type="scrollbar" id="1661">
 				<visible>Control.IsVisible(6)</visible>
-				<posx>1047</posx>
+				<posx>1517</posx>
 				<posy>316</posy>
 				<height>479</height>
 				<onleft>6</onleft>
